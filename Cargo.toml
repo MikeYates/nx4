@@ -1,0 +1,43 @@
+[package]
+name = "nx4-engine"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+description = "A Linux-first Rust database engine for structured documents and embedded storage"
+license = "AGPL-3.0-only"
+include = [
+    ".gitignore",
+    ".github/workflows/ci.yml",
+    "Cargo.toml",
+    "Cargo.lock",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "CONTRIBUTING.md",
+    "THIRD-PARTY-NOTICES.md",
+    "LICENSES/third-party/**",
+    "src/**",
+    "tests/**",
+    "docs/server-api-v1.md",
+    "docs/backup-restore.md",
+]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10.9"
+
+[lib]
+name = "nx4_engine"
+path = "src/lib.rs"
+
+[[bin]]
+name = "nx4"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
